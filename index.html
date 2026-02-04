@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Protocolo Zero – Segurança em Risco</title>
+    
+    <!-- Meta Tags para SEO e Redes Sociais (Essencial para compartilhamento) -->
+    <meta name="description" content="Jogo de decisões sobre Segurança da Informação e Indústria 4.0. Proteja os dados corporativos ativando os protocolos corretos.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Protocolo Zero – Missão de Segurança Digital">
+    <meta property="og:description" content="Você consegue proteger a empresa de ameaças digitais? Jogue agora e teste seus conhecimentos em Cibersegurança.">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen flex items-center justify-center p-4 selection:bg-green-500 selection:text-white">
+
+    <div class="w-full max-w-2xl">
+        <!-- Start Screen -->
+        <div id="start" class="bg-slate-900/90 backdrop-blur-sm border border-slate-800 rounded-3xl p-8 md:p-12 shadow-2xl text-center fade-in">
+            <div class="mb-6 inline-block p-3 rounded-full bg-green-500/10 text-green-400">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 tracking-wide">PROTOCOLO ZERO</h1>
+            <p class="text-slate-400 text-lg mb-8 font-light">Segurança Digital em Risco</p>
+            
+            <div class="bg-slate-800/50 rounded-xl p-6 mb-8 text-left border-l-4 border-green-500">
+                <p class="leading-relaxed">Uma empresa da Indústria 4.0 sofreu ameaças digitais. Sua missão é ativar os protocolos corretos para proteger os dados corporativos.</p>
+            </div>
+
+            <button onclick="startGame()" class="group relative inline-flex items-center justify-center px-8 py-3 text-base font-semibold text-slate-900 transition-all duration-200 bg-green-500 rounded-full hover:bg-green-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 focus:ring-offset-slate-900 w-full sm:w-auto">
+                <span class="mr-2">Iniciar Missão</span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game" class="hidden bg-slate-900/90 backdrop-blur-sm border border-slate-800 rounded-3xl p-8 md:p-10 shadow-2xl fade-in">
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-800 rounded-full h-2 mb-8">
+                <div id="progressBar" class="bg-green-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <h2 id="title" class="text-green-400 font-semibold uppercase tracking-wider text-sm mb-2"></h2>
+            <h3 id="question" class="text-2xl font-bold text-white mb-8 leading-snug"></h3>
+            
+            <div class="space-y-3" id="options"></div>
+            
+            <div id="feedback" class="mt-6 text-center font-semibold text-lg h-8"></div>
+            
+            <div class="mt-6 flex justify-center">
+                <button id="nextBtn" onclick="next()" class="hidden px-8 py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-xl transition-colors font-medium flex items-center">
+                    Continuar
+                    <svg class="w-4 h-4 ml-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="end" class="hidden bg-slate-900/90 backdrop-blur-sm border border-slate-800 rounded-3xl p-8 md:p-12 shadow-2xl text-center fade-in">
+            <div id="resultIcon" class="mb-6 inline-block p-4 rounded-full bg-slate-800 text-white"></div>
+            
+            <h1 class="text-3xl font-bold text-white mb-2">Missão Finalizada</h1>
+            <p id="result" class="text-xl text-slate-300 mb-8"></p>
+            
+            <div id="scoreDetails" class="mb-8 grid grid-cols-2 gap-4 text-sm">
+                <!-- Details injected by JS -->
+            </div>
+
+            <button onclick="restart()" class="px-8 py-3 bg-green-600 hover:bg-green-500 text-white rounded-full font-semibold transition-all shadow-lg shadow-green-900/20">
+                Jogar Novamente
+            </button>
+        </div>
+
+        <div class="text-center mt-8 text-slate-500 text-xs tracking-wider uppercase">
+            Jogo digital original • Desenvolvido por Ludmila Moreira
+        </div>
+    </div>
+
+<script>
+const stages = [
+  {
+    title: "Protocolo 1 – Controle de Acesso",
+    question: "Funcionários acessam dados sigilosos sem autorização. Qual ação é correta?",
+    options: [
+      {t:"Liberar acesso geral", ok:false},
+      {t:"Criar controle de acesso e autenticação", ok:true},
+      {t:"Ignorar o problema", ok:false}
+    ]
+  },
+  {
+    title: "Protocolo 2 – Integridade da Informação",
+    question: "Um relatório foi alterado e ninguém sabe por quem. O que fazer?",
+    options: [
+      {t:"Aceitar a alteração sem questionar", ok:false},
+      {t:"Restaurar backup e registrar logs de alterações", ok:true},
+      {t:"Apagar o relatório imediatamente", ok:false}
+    ]
+  },
+  {
+    title: "Protocolo 3 – Responsabilidade Digital",
+    question: "Um contrato digital foi assinado, mas o responsável nega a ação.",
+    options: [
+      {t:"Cancelar o contrato verbalmente", ok:false},
+      {t:"Usar assinatura digital com validade legal (não repúdio)", ok:true},
+      {t:"Refazer tudo em papel", ok:false}
+    ]
+  },
+  {
+    title: "Protocolo 4 – Continuidade",
+    question: "Um ataque tira os sistemas do ar durante a produção.",
+    options: [
+      {t:"Esperar o sistema normalizar sozinho", ok:false},
+      {t:"Ativar backup e redundância de sistemas", ok:true},
+      {t:"Desligar a energia da fábrica", ok:false}
+    ]
+  },
+  {
+    title: "Tecnologia Estratégica",
+    question: "Qual tecnologia auxilia treinamentos e manutenção industrial de forma interativa?",
+    options: [
+      {t:"Realidade Virtual (Simulação imersiva)", ok:false},
+      {t:"Realidade Aumentada (Sobreposição de dados)", ok:true},
+      {t:"Redes Sociais Corporativas", ok:false}
+    ]
+  }
+];
+
+let index = 0;
+let score = 0;
+
+// Função para embaralhar array (Fisher-Yates Shuffle)
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function startGame(){
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
+  render();
+}
+
+function render(){
+  const s = stages[index];
+  
+  // Update Progress
+  const progress = ((index) / stages.length) * 100;
+  document.getElementById('progressBar').style.width = `${progress}%`;
+
+  // Content
+  document.getElementById('title').innerText = s.title;
+  document.getElementById('question').innerText = s.question;
+  
+  const opts = document.getElementById('options');
+  opts.innerHTML = "";
+  document.getElementById('feedback').innerHTML = ""; 
+  document.getElementById('nextBtn').classList.add('hidden');
+  
+  // Create a copy of options and shuffle them
+  // We use spread syntax [...s.options] to avoid modifying the original array order permanently
+  const currentOptions = shuffleArray([...s.options]);
+  
+  // Create Options
+  currentOptions.forEach(o => {
+    const b = document.createElement('button');
+    b.className = "w-full text-left p-4 rounded-xl border border-slate-700 bg-slate-800/50 hover:bg-slate-700/80 hover:border-slate-500 text-slate-200 transition-all duration-200 flex items-center justify-between group";
+    b.innerHTML = `<span class="font-medium">${o.t}</span>`;
+    b.onclick = function() {
+        // Disable all buttons
+        const allBtns = opts.querySelectorAll('button');
+        allBtns.forEach(btn => {
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+        });
+        
+        // Highlight selection
+        if(o.ok) {
+            b.classList.remove('bg-slate-800/50', 'border-slate-700');
+            b.classList.add('bg-green-900/30', 'border-green-500', 'text-green-100');
+            b.innerHTML += `<svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+        } else {
+            b.classList.remove('bg-slate-800/50', 'border-slate-700');
+            b.classList.add('bg-red-900/30', 'border-red-500', 'text-red-100');
+            b.innerHTML += `<svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+        }
+        
+        choose(o.ok);
+    };
+    opts.appendChild(b);
+  });
+}
+
+function choose(ok){
+  const fb = document.getElementById('feedback');
+  if(ok){ 
+      score++; 
+      fb.innerHTML = "<span class='text-green-400 flex items-center justify-center gap-2'><svg class='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'></path></svg> Protocolo ativado com sucesso</span>"; 
+  } else { 
+      fb.innerHTML = "<span class='text-red-400 flex items-center justify-center gap-2'><svg class='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'></path></svg> Falha de segurança detectada</span>"; 
+  }
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function next(){
+  index++;
+  if(index < stages.length){ 
+      render(); 
+  } else {
+    finishGame();
+  }
+}
+
+function finishGame() {
+    document.getElementById('game').classList.add('hidden');
+    document.getElementById('end').classList.remove('hidden');
+    
+    const resultTitle = document.getElementById('result');
+    const iconContainer = document.getElementById('resultIcon');
+    const isWin = score >= 4;
+
+    if (isWin) {
+        iconContainer.className = "mb-6 inline-block p-4 rounded-full bg-green-500/20 text-green-400";
+        iconContainer.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+        resultTitle.innerHTML = `
+            <span class="block text-green-400 font-bold mb-2">Sistema Protegido!</span>
+            Excelente tomada de decisões.
+        `;
+    } else {
+        iconContainer.className = "mb-6 inline-block p-4 rounded-full bg-red-500/20 text-red-400";
+        iconContainer.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 6 6"/><path d="m15 12-6 6"/></svg>`;
+        resultTitle.innerHTML = `
+            <span class="block text-red-400 font-bold mb-2">Risco Elevado!</span>
+            Alguns protocolos falharam.
+        `;
+    }
+
+    const details = document.getElementById('scoreDetails');
+    details.innerHTML = `
+        <div class="bg-slate-800 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-400 uppercase">Pontuação</div>
+            <div class="text-2xl font-bold text-white">${score}/${stages.length}</div>
+        </div>
+        <div class="bg-slate-800 rounded-lg p-3 text-center">
+            <div class="text-xs text-slate-400 uppercase">Status</div>
+            <div class="text-2xl font-bold ${isWin ? 'text-green-400' : 'text-red-400'}">${isWin ? 'SEGURO' : 'VULNERÁVEL'}</div>
+        </div>
+    `;
+}
+
+function restart(){
+  index = 0; 
+  score = 0;
+  document.getElementById('end').classList.add('hidden');
+  document.getElementById('start').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
